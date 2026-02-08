@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 Mini Site pra Você 💜</title>
+
+<!-- Fonte cursiva bonita -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ======= FUNDO ======= */
+  body {
+    margin:0;
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(135deg, #8b4dff, #c87fff);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+  }
+
+  /* ======= CARD ======= */
+  .card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 30px;
+    max-width: 650px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top:0;
+    font-size:28px;
+    text-align:center;
+  }
+
+  p {
+    line-height:1.6;
+    opacity:0.9;
+  }
+
+  .question {
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    min-height:60px;
+  }
+
+  .answers {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:15px;
+  }
+
+  button {
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    background: rgba(255,255,255,0.2);
+    color:white;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition: 0.3s;
+    opacity:0;
+    transform: translateY(20px);
+  }
+
+  button.show {
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  button:hover {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.05);
+  }
+
+  .final {
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border-radius:18px;
+    background: rgba(255,255,255,0.12);
+    line-height:1.6;
+    font-size:16px;
+    text-align:center;
+    opacity:0;
+    transition: 1s;
+  }
+
+  /* ======= EFECTO DIGITANDO ======= */
+  .typing {
+    border-right: .1em solid #fff;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* ======= PARTICULAS CORAÇÕES ======= */
+  .heart {
+    position: absolute;
+    font-size:20px;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(0) rotate(0deg); opacity:1;}
+    50% {opacity:0.7;}
+    100% {transform: translateY(-600px) rotate(360deg); opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>💜 Um mini joguinho só pra você 💜</h1>
+  <p id="intro">Oii meu amooor 💜 <br>Responde as perguntinhas e no final você vai desbloquear uma surpresa especial!</p>
+
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+
+  <div class="final" id="finalText"></div>
+</div>
+
+<script>
+  // ======= PARTICULAS CORAÇÕES =======
+  function criarCoracao() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💜';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+  setInterval(criarCoracao, 500);
+
+  // ======= PERGUNTAS =======
+  const etapas = [
+    {
+      pergunta: "Primeiro: qual é a minha comidinha favorita? 👀",
+      opcoes: [
+        {texto:"pastel", proxima:1, msg:"Tá… vamos concordar que é um quase top1. 😌💜"},
+        {texto:"lasanha", proxima:1, msg:"CERTOOOOOO! 😭💜"},
+        {texto:"macaco frito", proxima:1, msg:"KKKK ok, gostoso, mãâs não."}
+      ]
+    },
+    {
+      pergunta:"O que você acha que eu amo mais em você?",
+      opcoes:[
+        {texto:"Seu jeitinho lindoo", proxima:2, msg:"Sim… faz eu me apaixonar ainda mais 💜"},
+        {texto:"Seu olhos", proxima:2, msg:"Seu olhos fazem eu me sentir a mulher mais linda e eu amo isso 😭💜"},
+        {texto:"Tudo", proxima:2, msg:"A resposta certa é SEMPRE essa 💜"}
+      ]
+    },
+    {
+      pergunta:"Você sabe o que eu sinto por você?",
+      opcoes:[
+        {texto:"Acho que sim…", proxima:3, msg:"Então precisarei te mostrar em tooooda nossa vida 💌"},
+        {texto:"Não faço ideia", proxima:3, msg:"AGORA VAI DESCOBRIR 😭💜"},
+        {texto:"Você é obcecada por mim", proxima:3, msg:"sim né meu amor, você todaa😌💜"}
+      ]
+    },
+    {
+      pergunta:"Quer ver um segredo meu só pra você?",
+      opcoes:[
+        {texto:"Sim 😭💜", proxima:4, msg:"Hehe, ta quasi…"},
+        {texto:"Claro! 😏", proxima:4, msg:"safadinha, ja vai ver💜"},
+        {texto:"Oba! 😍", proxima:4, msg:"Segredo liberado uahahhahaha… 💌"}
+      ]
+    },
+    {
+      pergunta:"Última pergunta: quer receber minha declaração final?",
+      opcoes:[
+        {texto:"Sim 💜", proxima:"final", msg:"Prepare-se… 😭💜"},
+        {texto:"Claro 😏", proxima:"final", msg:"quase quase quase 💌"},
+        {texto:"Oba! 😍", proxima:"final", msg:"Carta final liberadaaaaaaaaaaaaaa 💜"}
+      ]
+    }
+  ];
+
+  // ======= CARTA FINAL =======
+  const cartaFinal = `
+Meu amor,
+
+fiz esse negocinho aqui que me desdobrei para saber mexer, as aulas do Alura fizeram bem rss,
+enfim, você liberou a carta final UAGHAHAHAHAHAHA e quero declarar meu amor por você todinha.
+Amor, acredito que saiba o tamanho do meu amor por ti, certo? Mas mesmo assim quero deixar escrito
+até em códigos e scripts o quão enorme ele é e mesmo que eu tente colocar tudo em palavras, eu sei que nunca vai ser suficiente.
+Você faz meu coração acelerar sem nem precisar de razão, e cada dia ao seu lado é como descobrir um novo pedacinho do céu.
+
+Eu amo seu sorriso, seu jeito doce, sua risada que me pega desprevenida,
+e até os momentos bobos que passamos juntos se tornam os meus favoritos.
+
+Quero que saiba que você é a minha escolha, minha certeza, meu porto seguro.
+E que todo meu amor por você é maior do que qualquer linha de código, maior do que qualquer palavra que eu consiga escrever!!!!!
+
+Você é meu pensamento constante, meu sorriso, minha alegria todinha e a quem quero viver para sempre junta. 
+
+Eu te amo hoje, amanhã e em todos os dias que vierem 💌
+— Sempre sua, com todo meu amor.
+`;
+
+  let etapaAtual = 0;
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const finalEl = document.getElementById("finalText");
+
+  // ======= FUNÇÃO DIGITANDO =======
+  function digitar(texto, el, callback){
+    el.textContent = '';
+    let i=0;
+    const interval = setInterval(()=>{
+      el.textContent += texto[i];
+      i++;
+      if(i>=texto.length){
+        clearInterval(interval);
+        if(callback) callback();
+      }
+    },25);
+  }
+
+  function renderEtapa(){
+    finalEl.style.display="none";
+    const etapa = etapas[etapaAtual];
+    digitar(etapa.pergunta, questionEl);
+    answersEl.innerHTML="";
+    etapa.opcoes.forEach((op, index)=>{
+      const btn = document.createElement('button');
+      btn.textContent = op.texto;
+      answersEl.appendChild(btn);
+      // animação fofinha das respostas
+      setTimeout(()=>btn.classList.add('show'), 200*index);
+      btn.onclick=()=>{
+        digitar(op.msg, questionEl, ()=>{
+          if(op.proxima==="final"){
+            mostrarFinal();
+          } else {
+            etapaAtual=op.proxima;
+            setTimeout(renderEtapa,500);
+          }
+        });
+      };
+    });
+  }
+
+  function mostrarFinal(){
+    questionEl.textContent="💌 Você desbloqueou a carta final:";
+    answersEl.innerHTML="";
+    finalEl.style.display="block";
+    setTimeout(()=>finalEl.style.opacity=1,100);
+    digitar(cartaFinal, finalEl);
+    const btn = document.createElement('button');
+    btn.textContent="Recomeçar 💜";
+    answersEl.appendChild(btn);
+    setTimeout(()=>btn.classList.add('show'), 100);
+    btn.onclick=()=>{
+      etapaAtual=0;
+      renderEtapa();
+    };
+  }
+
+  renderEtapa();
+</script>
+
+</body>
+</html>
